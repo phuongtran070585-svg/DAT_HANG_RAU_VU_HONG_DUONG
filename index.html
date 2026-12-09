@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đặt hàng rau củ quả</title>
+<meta name="claude:search" content="Biểu mẫu đặt hàng rau củ quả, thực phẩm khô và vật dụng bếp cho cửa hàng, nhà hàng. Khách nhập thông tin cửa hàng, tìm và chọn số lượng từng mặt hàng rồi gửi đơn qua Zalo hoặc tin nhắn. Giao diện sáng tối, dùng được trên điện thoại.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1d2a20;--mut:#66726a;--bd:#dfe4dc;--ac:#2f7d46;--act:#fff;--sel:#eaf5ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a16;--card:#1d251f;--tx:#e8efe9;--mut:#9aa89d;--bd:#2f3a32;--ac:#4cae67;--act:#0d1a10;--sel:#223326}}
+:root[data-theme="dark"]{--bg:#141a16;--card:#1d251f;--tx:#e8efe9;--mut:#9aa89d;--bd:#2f3a32;--ac:#4cae67;--act:#0d1a10;--sel:#223326}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 14px 120px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 11px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.g2{grid-template-columns:1fr}}
+.req{color:#d33}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.tools input{flex:1}
+.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);white-space:nowrap}
+.chk input{width:auto}
+.row{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:0}
+.row.on{background:var(--sel);border-radius:10px}
+.row .n{word-break:break-word}
+.row input,.row select{padding:8px 6px;text-align:center}
+.cnt{font-size:13px;color:var(--mut);margin:6px 2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar span{flex:1;font-size:14px}
+button{font:inherit;border:0;border-radius:10px;padding:11px 16px;background:var(--ac);color:var(--act);font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+#rv{display:none}#rv.show{display:block}
+textarea#msg{min-height:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.err{color:#d33;font-size:14px;margin-top:8px;min-height:1px}
+.ok{color:var(--ac);font-size:14px;margin-top:8px}
+.hint{font-size:13px;color:var(--mut);margin-top:8px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.top h1{margin:4px 0}
+.top button{white-space:nowrap;padding:9px 13px;font-size:14px}
+button.warn{background:#d33;color:#fff;border-color:#d33}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>🥬 Đặt hàng rau củ quả</h1><button id="newo" class="alt">TẠO ĐƠN MỚI</button></div>
+<p class="sub">Điền thông tin cửa hàng, chọn mặt hàng và số lượng, rồi bấm “Xem &amp; gửi đơn”.</p>
+
+<section class="card">
+<h2>Thông tin cửa hàng</h2>
+<label for="shop">Tên cửa hàng / nhà hàng <span class="req">*</span></label>
+<input id="shop" autocomplete="organization">
+<div class="g2">
+<div><label for="who">Người đặt hàng</label><input id="who" autocomplete="name"></div>
+<div><label for="tel">Số điện thoại <span class="req">*</span></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+</div>
+<label for="adr">Địa chỉ giao hàng</label>
+<input id="adr" autocomplete="street-address">
+<div class="g2">
+<div><label for="dte">Ngày giao</label><input id="dte" type="date"></div>
+<div><label for="tme">Giờ giao mong muốn</label><input id="tme" placeholder="VD: trước 7h sáng"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Chọn mặt hàng</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Tìm mặt hàng… (VD: cà chua, hành lá)">
+<label class="chk"><input id="onlySel" type="checkbox">Đã chọn</label>
+</div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+</section>
+
+<section class="card">
+<h2>Mặt hàng khác &amp; ghi chú</h2>
+<label for="extra">Mặt hàng chưa có trong danh sách (ghi tên, số lượng)</label>
+<textarea id="extra" rows="3"></textarea>
+<label for="note">Ghi chú thêm</label>
+<textarea id="note" rows="2"></textarea>
+</section>
+
+<section class="card" id="rv">
+<h2>Xem lại đơn hàng</h2>
+<textarea id="msg" readonly></textarea>
+<div class="acts">
+<button id="share">Gửi đơn</button>
+<button id="zalo" class="alt" style="display:none">Mở Zalo</button>
+<button id="copy" class="alt">Sao chép nội dung</button>
+</div>
+<div class="ok" id="ok"></div>
+<div class="hint">Nếu nút gửi không mở được ứng dụng, hãy bấm “Sao chép nội dung” rồi dán vào Zalo hoặc tin nhắn gửi cho nhà cung cấp.</div>
+</section>
+<div class="err" id="err"></div>
+</main>
+
+<div class="bar"><div><span id="sum">Chưa chọn mặt hàng</span><button id="go">Xem &amp; gửi đơn</button></div></div>
+
+<script>
+const ZALO_PHONE = "0982716796";            // số Zalo nhận đơn, VD "0901234567"
+const ITEMS = ["Bao tay cao su","Bao tay nilong","Báng tráng nuớng (5cái)","BÁNH BÈO","Bánh bò lớn","Bánh bột lọc mặn","Bánh canh bún","Bánh canh Bột","Bánh Chưng lớn","Bánh hỏi","Bánh mì","Bánh nậm","Bánh Phở bắc tươi","Bánh tráng mè đen","Bánh tráng nhúng","Bánh tráng nhúng safaco nhỏ","Bánh tét","Bánh xèo vỏ","Bánh Ít mặn","Bánh ít ngọt","Bánh ướt","Bí chanh","Bí ngòi","Bí ngòi VÀNG","Bí xanh","Bí đỏ","Bí đỏ da cóc","Bò lát","Bó xôi Thuỷ canh 3F","Bóp giặc đồ","Bông bí","BÔNG CÚC KHÔ","Bông cải trắng","Bông cải xanh","Bông cải xanh baby 500g","Bông Điên Điển nhặt sẵn","Bún","Bún con","Bún cọng lớn","Bún khô","Bún nhỏ","Bún tàu","Bơ Boot chín","Bơ đại","Bưởi","Bạc hà","Bầu","Bắp chuối hột","Bắp còi","Bắp còi khía","Bắp lon","Bắp mỹ","Bắp mỹ hạt","Bắp non vĩ","Bắp nếp hạt","Bắp nếp trắng","Bắp sú trắng","Bắp sú tím","Bắp xay lon","Bọc thực phẩm 412","Bột bán","Bột Bánh xèo","Bột béo","Bột canh AJI","Bột chanh","Bột Cà ri Ấn","Bột giòn 1kg","Bột giòn Tài Kì","Bột giảt Lix 5.5kg","Bột mì","Bột mì Meizan 500g","Bột nghệ 50g","Bột ngọt AJI 100g","Bột ngọt aji 140g","Bột ngọt AJI 400g","Bột ngọt aji 454kg","Bột năng","Bột năng nai 0.5kg","Bột xù","CAM VÀNG","Cam XANH","Chanh bắc","Chanh dây","Chanh không hạt","Chanh nam","Chanh VÀNG","Chao bông Mai Đại","Chuối bào","Chuối chát","Chuối hột","Chuối mốc","Chuối vàng đà lạt","Chuối xanh chín","Chuối xanh um","Chà bông L1","Chà xoong 12miếng","Chôm chôm","Chả cá hấp ngon","Chả cá ngon","Chả da ớt xanh ngon 500g","Chả ớt xiêm chay 200g","Chổi quét nhà cán nhựa","Chổi xương","Cà chua bi","Cà chua lớn","Cà chua socola","Cà chua TQ","Cà chua trung","Cà chua Vàng","Cà dĩa","Cà giòn","cà pháo muối","Cà pháo sống","Cà phê pha sẵn","Cà rốt bao 10kg","Cà Rốt TQ Lớn","Cà tím","Cá cơm bờm L1","Cây cào vảy cá","Cóc non","CÔNG NHẶT","Cải bó xôi","Cải Kale hữu cơ 3F","Cải Kale thuỷ canh","Cải mầm","Cải ngọt","Cải ngọt sakata thuỷ canh 3F","Cải ngồng thuỷ canh","Cải Nhúng thuỷ canh 3F","Cải non","Cải thìa","Cải thìa TQ","Cải thảo","Cải thảo TQ (20kg)","Cải xanh","Cải xanh 2","Cải xanh L1","Cải xanh thuỷ canh 3F","Cần nuớc","Cần tây","Cần xào","Củ cải muối","Củ cải trắng","Củ cải đường","Củ dền đỏ","CỦ HŨ DỪA TƯƠI","Củ kiệu chua ngọt","Củ nghệ","Củ nén (Hành tăm)","Củ riềng","Củ sen","Củ sen gọt sẵn","Diếp cá","Dâu tây tươi","Dây thun nhỏ","Dưa cải chua","Dưa cải sống","Dưa hấu Rằn","Dưa hấu đen","Dưa leo","Dưa leo baby","Dưa leo nhật","DƯA LƯỚI","Dầu dấm CHOLIMEX","Dầu hào","Dầu mè đen","Dầu Olita 500ml","Dầu ăn 5lit","Dầu ăn Cái Lân 25kg","Dừa bung","Dừa bung khô","Dừa bào mịn","Dừa bào sợi","Dừa xiêm","Giá dài","Giá đỗ NGẮN","Giấm 5lít","Giấm gạo aji","Giấm gạo Aji 400ml","Giấm gạo AJI 5Lít","Giấy bạc tốt 5kg","Giấy rút","Gưng xay","Gạo chiên Tròn","Gấc chín","Gỏi bào","Gừng","Hoa BABI trắng","Hoa Hồi","Hoa Lan tím","Hoa Thiên Lý","Hoa Viola","Hu tieu kho","Hành baro","Hành củ","Hành lá","Hành lá lột","Hành lá vỏ","Hành lá đà lạt","Hành lá đắk lắk","Hành phi L1","Hành tây","Hành tây tím","hành tây xay","Hành tây ĐÀ LẠT","Hành tím","Hành tím bào","Hành tím lột","Hành tím PR","Hành tím PR lột","Hành tím ẤN ĐỘ","Hành tím ẤN ĐỘ 10kg","Hành xay","Húng dủi","Hũ đất size trung","Hạt chia","Hạt màu điều","Hạt ngò","Hạt nêm aji 170g","Hạt nêm aji 55g","Hạt nêm Knor 3kg","Hạt nêm Knor huơng nấm 2kg","Hạt sen","Hạt é","HẠT ĐÁT","Hộp cơm","Khoai lang lớn","Khoai mì","Khoai môn","Khoai môn bào","Khoai sáp","Khoai sọ","Khoai sọ gọt sẵn","Khoai tây","Khoai tây bao 15kg","Khoai tây bi","Khoai tây ĐÀ LẠT","Khoai tím","Khoai từ","Khô qua bào","Khẩu trang","Khế","Khổ qua","Khổ qua rừng","Khổ tai","Kim chi","kinh giới","KIWI","Kéo đen L1","KỈ TỬ","LA HÁN QUẢ","Lagim","Lagim bào lát vừa","Lau kính","Ly nhựa trung nắp cầu","Lá chanh","Lá chuối","Lá chè xanh","Lá Cẩm","Lá dứa","Lá giang","Lá giang nhặt sẵn","Lá hành","Lá Húng Tây (Basil)","Lá hương thảo","Lá hẹ","Lá lốt","Lá me","Lá mè","Lá mơ","LÁ MƠ LẨU","Lá mắc mật","Lá nguyệt quế ( lá thơm)","Lá nhút vân chua","Lá sung","Lá xạ hương ( thyme)","Lê","Lục cục nấu canh","Mam dua ca","Mayonaise 130g","Me chín","Me xanh","Miến dong 500g","Miếng dán ruồi","Mua lẻ","Muối hạt","Muối i-ốt 500g","màng bọc tp","Mè trắng","Mì Hội An trắng","Mít non","Mít Thái","Mù tạt","Măng bào","Măng chua","Măng cụt","Măng khô","Măng tây","Măng vàng cục","Mũ y tế 100cái","Mướp","Mật đường","Mắm 584 1lit","Mắm cà","Mắm Nam Ngư Đệ nhị","Mắm nêm Con","Mắm ruốc","Mắm Tôm 0.5Lit","Mắm Đại Tiết Kiệm (15chai)","Mắm Đệ Nhị","Mẻ chai nhỏ","Mồng tơi","Mỳ tôm giấy","Nem chua 12goi","Nest cafe sữa gói","Ngò gai","Ngò rí","Ngò tây","Ngó sen","Ngũ Vị Hương (10g)","Ngải cứu","Nha đam","Nhãn Nhục","Nhãn trái tươi","Nui dài vàng xá","Nuớc cốt dừa","Nuớc lau sàn sunlight 3.8kg","Nước dừa tươi","Nước rửa tay lifebuoy lớn","Nấm bào ngư","Nấm Bào ngư trắng","Nấm bạch tuyết","Nấm Hương khô","Nấm kim châm","Nấm kim châm 35gói","Nấm Linh chi nâu","Nấm linh chi trắng","Nấm mèo khô","Nấm MỠ","Nấm rơm","Nấm đông cô","Nấm Đông Cô khô","Nấm ĐÔNG TRÙNG KHÔ","Nấm đùi gà","Nếp","nồi đất","Nụ bí 300g","Phô mai 8m","Phô mai 8m/hộp","Phần trái cây","Phở Nam (tươi)","Quế vỏ khô","Rau câu dẻo","Rau dền thuy canh","Rau lang","Rau muống","Rau muống 1","Rau muống bào","Rau muống cọng","Rau muống hạt TC","Rau muống thuỷ canh 3F","Rau màu","Rau má","Rau ngót","Rau ngỗ","Rau nhút","Rau quán vịt","Rau răm","Rau rừng","Rau sống","Rau thơm","Rau Tiến Vua khô","Rau tập tàng nhặt sẵn","Rau đay","Rau đắng","Ria TQ","Ria tím (lo lo tím) thuỷ canh","Ria xanh (lo lo Xanh) thuỷ canh","Riềng xay","Rong biển HQ 25g","Rong biển VN","Rong nho","Ruốc khô vàng","Rốt Baby","SATẾ","Su hào","Su su","Sà lách búp","Sà lách búp mỹ","Sà lách carol","Sà lách Mỡ Thuỷ canh 3F","Sà lách ria","Sà lách ROMAIN ĐL","Sà lách Thuỷ Tinh thuỷ canh","Sà lách TQ THÙNG 11KG","sà lách xoong","Sú bắc","Sưòn non chay 1kg","Sương sáo trắng 50g","Sả bào","Sả cây","Sả xay","Sắn nước","Sốt hộp giấy 1kg","Sốt majoynaine 3kg","Sốt Mayonnaise 130g","Sốt mè ràn KEWPIE lớn","Sứa lạt xá","Sứa ngâm","Sữa tươi 1L Vinamilk","Sữa đặc 1L Ngôi Sao PN","Thanh long trắng","Thanh long đỏ","Thuốc tẩy Javen","Thì là","Thìa thuỷ canh 3F","Thùng xốp lớn","Thơm Bắc","Thơm gọt","Thơm SG","Thơm vừa","Thảo quả","Thảo Trung Quốc (25kg)","THỤC ĐỊA","Tiêu dây xanh","Tiêu hạt","Tiêu sọ trằng","Tiêu xanh ngâm","Tiêu xay","Tiền ship","Tomyum paste","Trà Sâm dứa","Trứng bắp thảo","Trứng cút","Trứng gà","Trứng lộn","Trứng vịt","Trứng vịt muối","Tuơng tàu","Táo TQ","Táo tàu","Táo xanh","Táo đỏ","Tía tô","Tôm khô L1","Túi ni long 3kg trắng","Túi nillong ko quai 0,5kg","Túi nilong 0.3kg","Túi nilong 1kg trắng","Túi nilong 2kg","Túi nilong 5kg trắng","Túi nilong ko quai 5kg","Túi nilong lẩu 3kg","Túi rác lớn (25kg)","Túi rác đen 50kg","Tương bần","Tương chua ngọt","Tương cà 1lít","Tương cà cholimex","Tương đen Cholimex 230g","Tương ớt 2lít","Tương ớt 5lít","Tương ớt cholimex","Tương ớt cholimex 2lít","Tần ô","Tắc","Tỏi bào","Tỏi Bắc","Tỏi Cô Đơn","Tỏi lột","Tỏi Phan Rang","Tỏi phi","Tỏi vỏ","Tỏi xay","Vim toitel","Vĩ nuớng hộp vuông","wasabi","Xiên Que dài","Xoài chín","Xoài trái dài","Xoài tròn","Xà lách Frisse Fine","Xà lách Radichio","Xà lách Ria tím","xà lách Rocket","Xì dầu 5lít","Xì dầu HK","Xì dầu HViệt vàng","Xì dầu Hương Việt","É quế","É trắng","Ép Táo Vfesh","Đinh lăng","Đu đủ","Đuờng phèn cục","Đông sương 100g","Đưòng 12kg","Đưòng Phèn cục","Đường cát trắng","Đường mơ","Đầu hành","Đậu bobo khô","Đậu Hà Lan hạt","Đậu hà lan non","Đậu hũ","Đậu hũ ki miếng","Đậu hũ non","Đậu hũ trứng","Đậu hủ Non","Đậu khuôn","Đậu khuôn chiên cục vuông","Đậu ngự tươi","Đậu nành","Đậu phộng rang","Đậu phộng sống","Đậu rồng","Đậu thập cẩm","Đậu trắng tươi","Đậu ve","Đậu ve xanh","Đậu xanh cà vỏ","Đậu xanh hột","Đậu đen xanh lòng","Đậu đen Đà Lạt","Đậu đũa","Đọt bí","Đọt bí làm sạch","Đọt rau lang","Đọt su su","Đồ nấu chua 500g","Ướp nướng Cholimex","ỔI HỒNG","ỔI Nữ Hoàng","Ổi trắng","Ớt Batri (sừng vàng SG)","Ớt bột Hàn Quốc 500g","Ớt bột khô","ỚT NGỌT( Chuông baby)","Ớt sừng trung","Ớt SỪNG xanh","Ớt SỪNG đỏ ĐL","Ớt xiêm xanh","Ớt xiêm đỏ","Ớt Đà Lạt","Ớt Đà lạt vàng","Ớt đà lạt xanh","Ớt đà lạt đỏ","Ớt đà lạt Đỏ + Vàng","Ớt đỏ xay"];
+const UNITS = ["kg","bó","cái","gói","chai","hộp","túi","thùng","lít","trái"];
+const $ = id => document.getElementById(id);
+const state = {}; // idx -> {q,u}
+const F = ["shop","who","tel","adr","dte","tme","extra","note"];
+
+function load(){try{const s=JSON.parse(localStorage.getItem("ordDraft")||"{}");F.forEach(k=>{if(s.f&&s.f[k])$(k).value=s.f[k]});Object.assign(state,s.s||{})}catch(e){}}
+function save(){try{const f={};F.forEach(k=>f[k]=$(k).value);localStorage.setItem("ordDraft",JSON.stringify({f,s:state}))}catch(e){}}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+const NI = ITEMS.map(norm);
+
+function render(){
+  const q = norm($("q").value.trim()), only = $("onlySel").checked;
+  const box = $("list"); box.textContent = "";
+  let shown = 0; const frag = document.createDocumentFragment();
+  ITEMS.forEach((name,i)=>{
+    const st = state[i];
+    if(q && !NI[i].includes(q)) return;
+    if(only && !(st && st.q>0)) return;
+    shown++;
+    const r = document.createElement("div"); r.className = "row"+(st&&st.q>0?" on":""); r.dataset.i = i;
+    const n = document.createElement("div"); n.className="n"; n.textContent = name;
+    const inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.step="0.5"; inp.inputMode="decimal"; inp.placeholder="SL"; inp.setAttribute("aria-label","Số lượng "+name);
+    if(st&&st.q>0) inp.value = st.q;
+    const sel = document.createElement("select"); sel.setAttribute("aria-label","Đơn vị "+name);
+    UNITS.forEach(u=>{const o=document.createElement("option");o.value=o.textContent=u;sel.appendChild(o)});
+    sel.value = (st&&st.u)||"kg";
+    inp.addEventListener("input",()=>upd(i,r,inp,sel));
+    sel.addEventListener("change",()=>upd(i,r,inp,sel));
+    r.append(n,inp,sel); frag.appendChild(r);
+  });
+  box.appendChild(frag);
+  $("cnt").textContent = shown+" / "+ITEMS.length+" mặt hàng";
+  sum();
+}
+function upd(i,r,inp,sel){
+  const q = parseFloat(String(inp.value).replace(",","."));
+  if(q>0) state[i]={q,u:sel.value}; else delete state[i];
+  r.classList.toggle("on", q>0); sum(); save();
+}
+function sum(){const n=Object.keys(state).length;$("sum").textContent = n? ("Đã chọn "+n+" mặt hàng") : "Chưa chọn mặt hàng"}
+
+function build(){
+  const v = k => $(k).value.trim();
+  const L = ["ĐƠN ĐẶT HÀNG RAU CỦ QUẢ",""];
+  L.push("Cửa hàng: "+v("shop"));
+  if(v("who")) L.push("Người đặt: "+v("who"));
+  L.push("SĐT: "+v("tel"));
+  if(v("adr")) L.push("Địa chỉ giao: "+v("adr"));
+  if(v("dte")){const p=v("dte").split("-");L.push("Ngày giao: "+p[2]+"/"+p[1]+"/"+p[0])}
+  if(v("tme")) L.push("Giờ giao: "+v("tme"));
+  L.push("","DANH SÁCH MẶT HÀNG:");
+  Object.keys(state).map(Number).sort((a,b)=>a-b).forEach((i,k)=>{L.push((k+1)+". "+ITEMS[i]+": "+state[i].q+" "+state[i].u)});
+  if(v("extra")) L.push("","MẶT HÀNG KHÁC:",v("extra"));
+  if(v("note")) L.push("","Ghi chú: "+v("note"));
+  return L.join("\n");
+}
+function check(){
+  if(!$("shop").value.trim()) return "Vui lòng nhập tên cửa hàng.";
+  if(!$("tel").value.trim()) return "Vui lòng nhập số điện thoại.";
+  if(!Object.keys(state).length && !$("extra").value.trim()) return "Vui lòng chọn ít nhất một mặt hàng.";
+  return "";
+}
+async function copyTxt(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const m=$("msg");m.removeAttribute("readonly");m.focus();m.select();const ok=document.execCommand("copy");m.setAttribute("readonly","");return ok}catch(e){return false}
+}
+$("go").onclick=()=>{
+  const e=check(); $("err").textContent=e; if(e) return;
+  $("msg").value=build(); $("rv").classList.add("show"); $("ok").textContent="";
+  $("rv").scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("copy").onclick=async()=>{$("ok").textContent=(await copyTxt($("msg").value))?"Đã sao chép. Hãy dán vào Zalo hoặc tin nhắn để gửi.":"Không sao chép được. Hãy bấm giữ vào khung trên để chọn và sao chép."};
+$("share").onclick=async()=>{
+  const t=$("msg").value;
+  if(navigator.share){try{await navigator.share({title:"Đơn đặt hàng",text:t});$("ok").textContent="Đã mở chia sẻ.";return}catch(e){if(e&&e.name==="AbortError")return}}
+  $("ok").textContent=(await copyTxt(t))?"Đã sao chép đơn. Hãy dán vào Zalo hoặc tin nhắn để gửi.":"Hãy sao chép nội dung trong khung trên rồi gửi.";
+};
+if(ZALO_PHONE){const z=$("zalo");z.style.display="";z.onclick=async()=>{await copyTxt($("msg").value);$("ok").textContent="Đã sao chép đơn. Dán vào cuộc trò chuyện Zalo và gửi.";window.open("https://zalo.me/"+ZALO_PHONE.replace(/\D/g,""),"_blank","noopener")}}
+let nt;
+$("newo").onclick=()=>{
+  const b=$("newo");
+  if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="XÓA ĐƠN CŨ? BẤM LẠI";b.classList.add("warn");clearTimeout(nt);nt=setTimeout(()=>{b.dataset.arm="";b.textContent="TẠO ĐƠN MỚI";b.classList.remove("warn")},4000);return}
+  clearTimeout(nt);b.dataset.arm="";b.textContent="TẠO ĐƠN MỚI";b.classList.remove("warn");
+  Object.keys(state).forEach(k=>delete state[k]);
+  ["dte","tme","extra","note","q"].forEach(k=>$(k).value="");
+  $("onlySel").checked=false;$("msg").value="";$("rv").classList.remove("show");$("ok").textContent="";$("err").textContent="";
+  render();save();window.scrollTo({top:0,behavior:"smooth"});
+};
+F.forEach(k=>$(k).addEventListener("input",save));
+$("q").addEventListener("input",render); $("onlySel").addEventListener("change",render);
+load(); render();
+</script>
+</body>
+</html>
